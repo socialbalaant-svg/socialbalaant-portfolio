@@ -1,124 +1,839 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page not found</title>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socialbalaant - وكالة التسويق الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-      :root {
-        --colorRgbFacetsTeal600: 2 128 125;
-        --colorTealAction: var(--colorRgbFacetsTeal600);
-        --colorRgbFacetsNeutralLight200: 233 235 237;
-        --colorHr: var(--colorRgbFacetsNeutralLight200);
-        --colorRgbFacetsNeutralLight700: 53 58 62;
-        --colorGrayDarkest: var(--colorRgbFacetsNeutralLight700);
-        --colorGrayLighter: var(--colorRgbFacetsNeutralLight200);
-        --colorText: var(--colorGrayDarkest);
-        --effectShadowLightShallow: 0 1px 10px 0 rgb(53 58 62 / 6%),
-          0 2px 4px 0 rgb(53 58 62 / 8%);
-        --colorRgbFacetsNeutralDark900: 6 11 16;
-      }
-      body {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji",
-          "Segoe UI Emoji", "Segoe UI Symbol";
-        background: white;
-        overflow: hidden;
-        margin: 0;
-        padding: 0;
-        line-height: 1.5;
-        color: rgb(var(--colorText));
-      }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: rgb(var(--colorRgbFacetsNeutralDark900));
+        :root {
+            --navy: #3c486c;
+            --gray: #f0f0f0;
+            --dark: #1a1a2e;
+            --accent: #f0a500;
+            --white: #ffffff;
         }
-      }
 
-      h1 {
-        margin: 0;
-        font-size: 1.375rem;
-        line-height: 1;
-      }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      h1 + p {
-        margin-top: 8px;
-      }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
 
-      .main {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        width: 100vw;
-      }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%);
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
 
-      .card {
-        position: relative;
-        width: 75%;
-        max-width: 364px;
-        padding: 24px;
-        background: white;
-        border-radius: 8px;
-        box-shadow: var(--effectShadowLightShallow);
-        border: 1px solid rgb(var(--colorGrayLighter));
-      }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240,165,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
 
-      a {
-        margin: 0;
-        font-weight: 600;
-        color: rgb(var(--colorTealAction));
-        text-decoration-skip-ink: all;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 2px;
-        text-decoration-color: rgb(var(--colorTealAction) / 0.5);
-        transition: text-decoration-color 0.15s ease-in-out;
-      }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(60,72,108,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
 
-      a:hover,
-      a:focus-visible {
-        text-decoration-color: rgb(var(--colorTealAction));
-      }
+        .logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
 
-      p:last-of-type {
-        margin-bottom: 0;
-      }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
 
-      hr {
-        border: 0;
-        height: 1px;
-        background: rgb(var(--colorHr));
-        margin-top: 16px;
-        margin-bottom: 16px;
-      }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-      .your-site {
-        font-size: 0.875rem;
-      }
+        .hero .tagline {
+            font-size: 1.4rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero .established {
+            background: rgba(240,165,0,0.15);
+            border: 1px solid var(--accent);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 20px;
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--navy) 100%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .about-text p {
+            color: #ccc;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--navy) 0%, rgba(60,72,108,0.5) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-box .label {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--navy));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.06);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent) 0%, #e09400 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .service-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        /* Sectors Section */
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .sector-card {
+            background: linear-gradient(135deg, rgba(60,72,108,0.4) 0%, rgba(60,72,108,0.2) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(60,72,108,0.6) 0%, rgba(60,72,108,0.3) 100%);
+        }
+
+        .sector-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .sector-card h3 {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .sector-card p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Clients Section */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .client-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s;
+        }
+
+        .client-card:hover {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .client-card h3 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .client-sector {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .client-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .client-services span {
+            background: rgba(240,165,0,0.1);
+            border: 1px solid rgba(240,165,0,0.3);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            background: rgba(240,165,0,0.05);
+        }
+
+        .contact-item .icon {
+            width: 55px;
+            height: 55px;
+            background: var(--navy);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item .info h4 {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        .contact-item .info p {
+            font-size: 1.1rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .channels {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .channel-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .channel-btn.phone {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .channel-btn.email {
+            background: linear-gradient(135deg, var(--navy) 0%, #2c3a5c 100%);
+            color: white;
+        }
+
+        .channel-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: #0d0d1a;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer .brand {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .sectors-grid,
+            .clients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .channels {
+                flex-direction: column;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <div class="main">
-      <div class="card">
-        <h1>Page not found</h1>
-        <p>
-          Looks like you’ve followed a broken link or entered a URL that doesn’t
-          exist on this site.
-        </p>
-        <hr />
-        <p class="your-site">
-          If this is your site, and you weren’t expecting a 404 for this path,
-          please visit Netlify’s
-          <a
-            href="https://answers.netlify.com/t/support-guide-i-ve-deployed-my-site-but-i-still-see-page-not-found/125?utm_source=404page&utm_campaign=community_tracking"
-            >“page not found” support guide</a
-          >
-          for troubleshooting tips.
-        </p>
-      </div>
-    </div>
-  </body>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <img src="logo_small.png" alt="Socialbalaant Logo" class="logo">
+        <h1>Socialbalaant</h1>
+        <p class="tagline">وكالة تسويق رقمي رائدة — نساعدك على الوصول لجمهورك وتحقيق نتائج استثنائية في دول الخليج</p>
+        <span class="established">منذ 2016</span>
+    </section>
+
+    <!-- About -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <div class="line"></div>
+                <p>خبرة تمتد لأكثر من 10 سنوات في التسويق الرقمي</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>نحول أفكارك إلى نتائج حقيقية</h3>
+                    <p>Socialbalaant وكالة تسويق رقمي متخصصة، مقرنا في مصر ونعمل مع عملاء في جميع أنحاء دول الخليج العربي. نقدم حلول تسويق متكاملة تجمع بين الإبداع والبيانات.</p>
+                    <p>نؤمن بأن كل علامة تجارية تستحق أن تُرى، وكل حملة تستحق أن تُقاس. لذلك نعمل بكل تفاصيلنا لنضمن لك أفضل النتائج.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="number">+10</div>
+                        <div class="label">سنوات خبرة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">+9</div>
+                        <div class="label">قطاع نعمل فيه</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">+100</div>
+                        <div class="label">مشروع منجز</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">3+</div>
+                        <div class="label">دول الخليج</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا</h2>
+                <div class="line"></div>
+                <p>حلول تسويقية متكاملة لنمو أعمالك</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>إدارة الحملات الإعلانية</h3>
+                    <p>حملات Google Ads, Meta Ads, TikTok, Snapchat بأداء عالي ونتائج قابلة للقياس</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✍️</div>
+                    <h3>كتابة المحتوى</h3>
+                    <p>محتوى إبداعي يجذب جمهورك ويعزز هوية علامتك التجارية</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>تصميم الجرافيك</h3>
+                    <p>تصاميم احترافية تخاطب جمهورك وتزيد من تفاعلك</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3>الفيديو والمونتاج</h3>
+                    <p>فيديوهات احترافية ومنتاج إبداعي يعكس جودة علامتك</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Strategy تسويق رقمي</h3>
+                    <p>استراتيجيات مدروسة بناءً على البيانات لتحقيق أهدافك</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>SEO وتحسين المواقع</h3>
+                    <p>تحسين ظهور موقعك في محركات البحث وزيادة الزيارات</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>التسويق عبر المؤثرين</h3>
+                    <p>اختيار أفضل المؤثرين لحملاتك وتحقيق أفضل النتائج</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>إنشاء وإدارة المواقع</h3>
+                    <p>تصميم وتطوير مواقع احترافية مع إدارة وتحديث مستمرة</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>إدارة السوشيال ميديا</h3>
+                    <p>إدارة احترافية لحساباتك مع خطط محتوى مدروسة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>القطاعات التي نعمل بها</h2>
+                <div class="line"></div>
+                <p>نقدم حلول تسويق متخصصة لكل قطاع</p>
+            </div>
+            <div class="sectors-grid">
+                <div class="sector-card">
+                    <div class="sector-icon">🚪</div>
+                    <h3>درابزين</h3>
+                    <p>زجاج • استانلس</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">👗</div>
+                    <h3>أزياء وملابس</h3>
+                    <p>ملابس محجبات • أزياء</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🚗</div>
+                    <h3>غسيل سيارات</h3>
+                    <p>خدمات متنقلة</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🏗️</div>
+                    <h3>مقاولات</h3>
+                    <p>عزل • دهان • بناء</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🧱</div>
+                    <h3>رخام وحجر</h3>
+                    <p>رخام • حوائط</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🏠</div>
+                    <h3>عزل فوم</h3>
+                    <p>عزل حراري • عزل مائي</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🌸</div>
+                    <h3>عطور</h3>
+                    <p>عطور فاخرة</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">💐</div>
+                    <h3>ورود وهدايا</h3>
+                    <p>ورود • هدايا</p>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-icon">🍬</div>
+                    <h3>حلويات</h3>
+                    <p>حلويات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>عملاؤنا</h2>
+                <div class="line"></div>
+                <p>شركات نفخر بالتعامل معها</p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-card">
+                    <h3>ابراج البريق</h3>
+                    <p class="client-sector">درابزين</p>
+                    <div class="client-services">
+                        <span>منشورات سوشيال</span>
+                        <span>170+ تصميم</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>بريق المعادن</h3>
+                    <p class="client-sector">درابزين</p>
+                    <div class="client-services">
+                        <span>هوية بصرية</span>
+                        <span>منشورات سوشيال</span>
+                        <span>إعلانات</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>العمران المعدني</h3>
+                    <p class="client-sector">درابزين ومعدات</p>
+                    <div class="client-services">
+                        <span>منشورات</span>
+                        <span>إعلانات</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>عزل الخير</h3>
+                    <p class="client-sector">عزل حراري</p>
+                    <div class="client-services">
+                        <span>إنشاء موقع</span>
+                        <span>إدارة إعلانات</span>
+                        <span>لوجو</span>
+                        <span>فيديو موشن</span>
+                        <span>منشورات سوشيال</span>
+                        <span>خطة تسويقية</span>
+                    </div>
+                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
+                </div>
+                <div class="client-card">
+                    <h3>Novel Perfumes</h3>
+                    <p class="client-sector">عطور</p>
+                    <div class="client-services">
+                        <span>سوشيال ميديا</span>
+                        <span>SEO</span>
+                        <span>صور الموقع</span>
+                        <span>تعديل لوجو</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>الوادي</h3>
+                    <p class="client-sector">رخام وحجر</p>
+                    <div class="client-services">
+                        <span>هوية بصرية</span>
+                        <span>أوراق رسمية</span>
+                        <span>كروت</span>
+                        <span>سوشيال ميديا</span>
+                        <span>منشورات</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>Sarah Modest Hijab</h3>
+                    <p class="client-sector">أزياء محجبات</p>
+                    <div class="client-services">
+                        <span>لوجو</span>
+                        <span>تصوير منتجات</span>
+                        <span>موقع إلكتروني</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>كود الديار</h3>
+                    <p class="client-sector">مقاولات</p>
+                    <div class="client-services">
+                        <span>شعار</span>
+                        <span>منشورات سوشيال</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>Velvet Vehicle</h3>
+                    <p class="client-sector">غسيل سيارات متنقل</p>
+                    <div class="client-services">
+                        <span>هوية بصرية</span>
+                        <span>فيديوهات</span>
+                        <span>خطة سنوية</span>
+                        <span>منشورات</span>
+                    </div>
+                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
+                </div>
+                <div class="client-card">
+                    <h3>عالم التطويرية</h3>
+                    <p class="client-sector">عزل ومقاولات</p>
+                    <div class="client-services">
+                        <span>لوجو</span>
+                        <span>بروفايل PDF</span>
+                        <span>فيديو</span>
+                        <span>ستكرز</span>
+                        <span>كروت</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>Moga Fashion</h3>
+                    <p class="client-sector">أزياء</p>
+                    <div class="client-services">
+                        <span>لوجو</span>
+                        <span>Brand Board</span>
+                        <span>ملفات طباعة</span>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <h3>متجر فلاور</h3>
+                    <p class="client-sector">ورود وهدايا</p>
+                    <div class="client-services">
+                        <span>صور منتجات</span>
+                        <span>سوشيال ميديا</span>
+                    </div>
+                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
+                </div>
+                <div class="client-card">
+                    <h3>مشبيل</h3>
+                    <p class="client-sector">حلويات</p>
+                    <div class="client-services">
+                        <span>حملات تيك توك</span>
+                        <span>إدارة إعلانات</span>
+                        <span>اختيار مؤثرين</span>
+                    </div>
+                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معنا</h2>
+                <div class="line"></div>
+                <p>جاهزون لمساعدتك في تحقيق أهدافك</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <div class="info">
+                            <h4>الهاتف</h4>
+                            <p>01094475218</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">✉️</div>
+                        <div class="info">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>socialbalaant@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">🌍</div>
+                        <div class="info">
+                            <h4>الموقع</h4>
+                            <p>مصر — نعمل في دول الخليج</p>
+                        </div>
+                    </div>
+                    <div class="channels">
+                        <a href="tel:01094475218" class="channel-btn phone">📱 اتصال مباشر</a>
+                        <a href="mailto:socialbalaant@gmail.com" class="channel-btn email">✉️ إرسال إيميل</a>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item" style="background: rgba(60,72,108,0.3);">
+                        <div class="info" style="margin-right: 0;">
+                            <h4>🌟 نساعدك في:</h4>
+                            <p style="font-size: 1rem; margin-top: 10px; line-height: 2;">
+                                • إدارة حملات إعلانية<br>
+                                • تصميم هويات بصرية<br>
+                                • محتوى إبداعي<br>
+                                • فيديو ومونتاج<br>
+                                • استراتيجيات تسويق
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <span class="brand">Socialbalaant</span> — جميع الحقوق محفوظة</p>
+    </footer>
+
+</body>
 </html>
