@@ -1,839 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Socialbalaant - وكالة التسويق الرقمي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #3c486c;
-            --gray: #f0f0f0;
-            --dark: #1a1a2e;
-            --accent: #f0a500;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background: var(--dark);
-            color: var(--white);
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%);
-            padding: 40px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(240,165,0,0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            top: -100px;
-            right: -100px;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(60,72,108,0.3) 0%, transparent 70%);
-            border-radius: 50%;
-            bottom: -100px;
-            left: -100px;
-        }
-
-        .logo {
-            width: 180px;
-            height: 180px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, var(--white) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero .tagline {
-            font-size: 1.4rem;
-            color: var(--gray);
-            margin-bottom: 40px;
-            max-width: 600px;
-        }
-
-        .hero .established {
-            background: rgba(240,165,0,0.15);
-            border: 1px solid var(--accent);
-            padding: 8px 25px;
-            border-radius: 30px;
-            font-size: 1rem;
-            color: var(--accent);
-        }
-
-        /* Section Styles */
-        .section {
-            padding: 100px 20px;
-        }
-
-        .section:nth-child(even) {
-            background: linear-gradient(180deg, var(--dark) 0%, var(--navy) 100%);
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--white);
-        }
-
-        .section-title p {
-            color: #888;
-            font-size: 1.1rem;
-        }
-
-        .section-title .line {
-            width: 80px;
-            height: 4px;
-            background: var(--accent);
-            margin: 20px auto;
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: var(--accent);
-        }
-
-        .about-text p {
-            color: #ccc;
-            font-size: 1.05rem;
-            margin-bottom: 15px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, var(--navy) 0%, rgba(60,72,108,0.5) 100%);
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: transform 0.3s;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-box .number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .stat-box .label {
-            color: var(--gray);
-            font-size: 0.95rem;
-        }
-
-        /* Services Section */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-align: center;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--navy));
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255,255,255,0.06);
-            border-color: var(--accent);
-        }
-
-        .service-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--accent) 0%, #e09400 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            font-size: 2rem;
-        }
-
-        .service-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--white);
-        }
-
-        .service-card p {
-            color: #999;
-            font-size: 0.95rem;
-        }
-
-        /* Sectors Section */
-        .sectors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-        }
-
-        .sector-card {
-            background: linear-gradient(135deg, rgba(60,72,108,0.4) 0%, rgba(60,72,108,0.2) 100%);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 30px 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .sector-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            background: linear-gradient(135deg, rgba(60,72,108,0.6) 0%, rgba(60,72,108,0.3) 100%);
-        }
-
-        .sector-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-
-        .sector-card h3 {
-            font-size: 1.2rem;
-            color: var(--white);
-            margin-bottom: 8px;
-        }
-
-        .sector-card p {
-            font-size: 0.9rem;
-            color: #888;
-        }
-
-        /* Clients Section */
-        .clients-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .client-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px;
-            padding: 35px;
-            transition: all 0.3s;
-        }
-
-        .client-card:hover {
-            border-color: var(--accent);
-            background: rgba(255,255,255,0.05);
-        }
-
-        .client-card h3 {
-            font-size: 1.3rem;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .client-sector {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .client-services {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .client-services span {
-            background: rgba(240,165,0,0.1);
-            border: 1px solid rgba(240,165,0,0.3);
-            color: var(--accent);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: all 0.3s;
-        }
-
-        .contact-item:hover {
-            border-color: var(--accent);
-            background: rgba(240,165,0,0.05);
-        }
-
-        .contact-item .icon {
-            width: 55px;
-            height: 55px;
-            background: var(--navy);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .contact-item .info h4 {
-            font-size: 1rem;
-            color: var(--gray);
-            margin-bottom: 5px;
-            font-weight: 400;
-        }
-
-        .contact-item .info p {
-            font-size: 1.1rem;
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        .channels {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .channel-btn {
-            flex: 1;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .channel-btn.phone {
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            color: white;
-        }
-
-        .channel-btn.email {
-            background: linear-gradient(135deg, var(--navy) 0%, #2c3a5c 100%);
-            color: white;
-        }
-
-        .channel-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 20px;
-            background: #0d0d1a;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        footer p {
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        footer .brand {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .about-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .section-title h2 {
-                font-size: 2rem;
-            }
-
-            .services-grid,
-            .sectors-grid,
-            .clients-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .channels {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Balaant | معرض أعمال التسويق الرقمي</title>
+<meta name="description" content="Social Balaant: معرض أعمال في التسويق الرقمي، إدارة الحملات، المتاجر الإلكترونية، صناعة المحتوى وتسويق القطاع الخيري في السوق السعودي.">
+<meta name="theme-color" content="#18233e">
+<meta property="og:title" content="Social Balaant | معرض أعمال التسويق الرقمي">
+<meta property="og:description" content="أعمال مختارة في الحملات الإعلانية، المحتوى، تحسين المتاجر والقطاع الخيري.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://socialbalaant-svg.github.io/socialbalaant-portfolio/">
+<meta property="og:image" content="https://socialbalaant-svg.github.io/socialbalaant-portfolio/logo_small.png">
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#18233e;--navy2:#263654;--blue:#415479;--paper:#f5f4ef;--white:#fff;--ink:#19243b;--muted:#626c7e;--lime:#d5ee9c;--line:#d9deda;--radius:22px;--ar:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;--en:"Manrope",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--ar);overflow-wrap:anywhere}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.28}img{width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;cursor:pointer}a,button,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7cac4b;outline-offset:4px}button[hidden],article[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 80px));margin:auto}.skip{position:absolute;top:-80px;right:15px;background:var(--lime);color:var(--ink);padding:10px 18px;z-index:100}.skip:focus{top:8px}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff18}.top{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:77px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;direction:ltr}.mark{width:44px;height:44px;border-radius:12px;object-fit:cover}.word{font:800 20px/1.2 var(--en);letter-spacing:-.7px;white-space:nowrap}.brand small{display:block;color:#b6c2d8;font:500 10px/1.5 var(--en);letter-spacing:1.5px}.nav{display:flex;gap:25px;align-items:center}.nav a{font-size:14px;text-decoration:none;color:#d5dced;white-space:nowrap}.nav a:hover{color:var(--lime)}.topcta{background:var(--lime);color:var(--navy);padding:9px 18px;font-weight:700;white-space:nowrap;text-decoration:none;border-radius:50px;font-size:14px}.menu-btn{display:none}
+.hero{background:var(--navy);color:#fff;padding:66px 0 48px;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 7% 25%,#435b8270 0,transparent 60%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:48px;align-items:center;position:relative}.eyebrow{font-size:14px;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;color:#c9d4e8;margin-bottom:22px}.eyebrow:before{content:"";background:var(--lime);height:8px;width:8px;border-radius:50%;box-shadow:0 0 0 5px #d5ee9c20}.hero h1{font-size:clamp(40px,5.1vw,74px);font-weight:700;letter-spacing:-1.9px;line-height:1.12;max-width:670px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:#d0d9e7;font-size:20px;max-width:580px;margin:22px 0 27px;line-height:1.8}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 23px;border-radius:100px;text-decoration:none;font-weight:700;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px)}.primary{background:var(--lime);color:var(--navy)}.secondary{border:1px solid #8895ab;color:#fff}.arrow{font-family:var(--en);font-size:20px;line-height:1}.hero-note{color:#b6c2d8;margin-top:20px;font-size:13px;display:flex;gap:15px;flex-wrap:wrap}.hero-note span:before{content:"✓";color:var(--lime);margin-left:6px}
+.hero-visual{direction:ltr;position:relative;height:435px;isolation:isolate;border-radius:30px;background:#304160;border:1px solid #ffffff1d;padding:22px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:13px;transform:rotate(-1deg)}.hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 29px,#ffffff08 30px 31px)}.hero-visual .art{border-radius:15px;overflow:hidden;min-height:0;position:relative;background:#ecefe9;box-shadow:0 10px 23px #10182735}.hero-visual .art img{height:100%;object-fit:cover}.hero-visual .art.charity{grid-row:span 2;background:#fff}.hero-visual .art.charity img{object-fit:contain}.hero-visual .art.world img{object-fit:contain;background:#eaece9}.hero-visual .label{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 9px;background:linear-gradient(transparent,#15213ce6);color:white;font-size:12px;text-align:right;direction:rtl}.hero-visual .art.charity .label{background:#19243beb}.hero-stamp{position:absolute;top:-17px;right:30px;background:var(--lime);color:var(--navy);font:800 12px var(--en);padding:10px 16px;border-radius:6px;transform:rotate(2deg);box-shadow:0 5px 15px #0003}.hero-visual small{position:absolute;bottom:-20px;left:5px;color:#b9c6db;font:600 10px var(--en);letter-spacing:1px}
+.metrics{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff29;margin-top:50px;padding-top:25px;gap:22px}.metric{display:flex;align-items:center;gap:12px}.metric strong{font:800 29px var(--en);color:var(--lime);direction:ltr}.metric span{font-size:14px;color:#d8dfed}
+section{scroll-margin-top:94px}.section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}.kicker{color:#56704a;font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:10px;display:block}.section h2{font-size:clamp(32px,4.2vw,51px);letter-spacing:-1px;line-height:1.23}.section-head p{max-width:430px;color:var(--muted);font-size:16px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid #ccd4d6;border-radius:100px;padding:8px 17px;color:var(--muted);background:transparent;font-size:14px;font-weight:600;transition:background .2s}.filter[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.filter:hover{border-color:var(--navy)}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.project{background:#fff;border:1px solid #e1e3dd;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}.project:hover{box-shadow:0 9px 27px #18233e10;transform:translateY(-3px)}.project-art{height:255px;position:relative;padding:20px;display:flex;justify-content:center;align-items:center;gap:11px;overflow:hidden}.project-art img{display:block;max-width:49%;height:100%;width:auto;object-fit:contain;border-radius:7px;box-shadow:0 9px 25px #19243b22}.project-art.charity{background:#dce8dd}.project-art.charity img{height:100%;max-width:49%;object-fit:contain}.project-art.metal{background:#d9dbde}.project-art.metal img{height:100%;width:49%;object-fit:cover}.project-art.eazl{background:#c6d6ed}.project-art.eazl img{width:49%;object-fit:cover}.project-art.world{background:#ece1c9}.project-art.world img{width:80%;height:auto;max-width:80%;border-radius:5px;box-shadow:0 12px 25px #3c322e35;transform:rotate(-4deg)}.project-art.world img+img{position:absolute;width:43%;max-width:43%;bottom:12px;right:9px;transform:rotate(7deg);box-shadow:0 8px 20px #3334}.art-tag{position:absolute;top:12px;right:12px;background:#fffffff3;color:var(--navy);padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700;z-index:2}.project-body{padding:23px 25px 25px;display:flex;flex-direction:column;gap:10px;flex:1}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.project-body h3{font-size:29px;letter-spacing:-.5px}.case-no{font:700 12px var(--en);color:#8d97a3;direction:ltr}.sector{color:#62714e;font-size:13px;font-weight:700}.project-body p{color:#515c70;font-size:15px;line-height:1.8}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.tags span{background:#f1f3ee;padding:4px 10px;border-radius:5px;font-size:12px;color:#465572}.project details{border-top:1px solid #e3e6e0;margin-top:8px;padding-top:13px}.project summary{list-style:none;font-weight:600;cursor:pointer;color:#344e67;display:flex;justify-content:space-between;align-items:center;font-size:14px}.project summary::-webkit-details-marker{display:none}.project summary:after{content:"+";font:700 22px var(--en)}.project details[open] summary:after{content:"−"}.project details p{margin-top:9px;font-size:14px}.site-link{font-weight:700;color:#405b3c;text-decoration:underline;text-underline-offset:4px;font-size:14px;display:inline-block;margin-top:8px}
+.concept-art{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;position:relative;overflow:hidden;padding:32px;color:var(--navy);height:255px;isolation:isolate}.concept-art:after{content:"";width:230px;height:230px;border:25px solid #ffffff60;border-radius:50%;position:absolute;left:-40px;bottom:-70px;z-index:-1}.concept-art strong{font:800 clamp(32px,4vw,50px)/1 var(--en);letter-spacing:-2px;direction:ltr}.concept-art .concept-label{font-size:15px;font-weight:600}.concept-art .concept-chips{display:flex;gap:7px;flex-wrap:wrap}.concept-chips span{font:700 12px var(--en);background:#ffffffb8;padding:7px 12px;border-radius:6px}.flower{background:#ead6da}.mishbil{background:#f8dea9}.concept-art .art-tag{font-size:11px}
+.charity-section{background:var(--navy);color:#fff}.charity-section .kicker{color:var(--lime)}.charity-section .section-head p{color:#c7d0e2}.charity-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:stretch}.charity-callout{background:#253652;border:1px solid #ffffff22;border-radius:var(--radius);padding:33px}.charity-callout strong{font:800 74px/1 var(--en);color:var(--lime);display:block}.charity-callout h3{font-size:30px;margin:12px 0}.charity-callout p{color:#d3dcea;font-size:16px}.charity-callout .btn{margin-top:24px}.charity-list{display:grid;gap:12px}.charity-point{background:#ffffff08;border:1px solid #ffffff19;display:flex;align-items:center;gap:18px;padding:19px;border-radius:16px}.charity-point b{width:42px;height:42px;border:1px solid #b6d48c60;display:grid;place-items:center;color:var(--lime);font:700 15px var(--en);border-radius:12px;flex:none}.charity-point h3{font-size:19px;margin-bottom:3px}.charity-point p{color:#c7d0e2;font-size:14px}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.service{border-top:2px solid #a9b3ab;background:#fff;padding:23px 24px;border-radius:0 0 15px 15px;min-height:170px}.service .num{font:800 13px var(--en);color:#6c8067;display:block;margin-bottom:12px}.service h3{font-size:22px;margin-bottom:10px}.service p{color:var(--muted);font-size:15px}.tools-band{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px;align-items:center}.tools-band b{color:var(--muted);font-size:13px;margin-left:8px}.tools-band span{border:1px solid #d2d9d2;font:700 13px var(--en);padding:9px 12px;border-radius:7px;color:#506078;background:#fafbf8;direction:ltr}.more-clients{background:#eaece7}.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d8ddd6;border:1px solid #d8ddd6;border-radius:18px;overflow:hidden}.name{background:#f7f8f4;padding:19px 22px}.name h3{font-size:19px;margin-bottom:6px}.name p{font-size:14px;color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-top:1px solid #a9b3ab;padding:22px 0}.step b{font:800 28px var(--en);color:#718367}.step h3{font-size:21px;margin:12px 0 8px}.step p{color:var(--muted);font-size:15px}
+.contact{padding:60px 0;background:var(--navy);color:white}.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}.contact h2{font-size:clamp(34px,5vw,54px);margin:10px 0 14px}.contact p{color:#cdd7ea;max-width:600px}.contact .kicker{color:var(--lime)}.contact-channels{display:flex;flex-direction:column;gap:10px;align-items:stretch}.contact-channels a{padding:13px 18px;border-radius:12px;border:1px solid #ffffff3a;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:10px}.contact-channels a:first-child{background:var(--lime);color:var(--navy);font-weight:700;border-color:var(--lime)}.contact-channels a:not(:first-child):hover{background:#ffffff12}.contact-channels .en{font:600 13px var(--en);direction:ltr;word-break:break-all}
+footer{background:#111a2d;color:#bbc5d6;padding:22px 0;font-size:13px}.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.hero-grid{gap:26px}.hero-visual{height:355px}.nav{gap:12px}.word{font-size:17px}.hero h1{font-size:clamp(38px,5.6vw,59px)}.hero p{font-size:18px}.project-art{height:220px}.concept-art{height:220px}}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.top{min-height:65px;gap:12px}.mark{width:38px;height:38px}.word{font-size:16px}.brand small{font-size:9px}.topcta{padding:7px 12px;font-size:12px}.menu-btn{display:grid;place-items:center;background:transparent;color:#fff;border:1px solid #ffffff35;border-radius:10px;width:38px;height:38px;flex:none}.nav{position:absolute;top:64px;right:0;left:0;display:none;background:var(--navy);padding:16px 24px;border-bottom:1px solid #ffffff33;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:12px}.hero{padding:40px 0 36px}.hero-grid{grid-template-columns:1fr;gap:34px}.hero h1{font-size:clamp(39px,10vw,58px);letter-spacing:-.9px;max-width:570px}.hero p{font-size:17px;margin:19px 0 23px}.hero-note{font-size:12px;gap:9px}.hero-visual{height:clamp(300px,86vw,405px);padding:13px;gap:9px;border-radius:21px;transform:none}.hero-visual .art{border-radius:10px}.metrics{margin-top:40px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{display:block}.metric strong{font-size:23px;display:block}.metric span{font-size:12px}.section{padding:49px 0}.section-head{align-items:stretch;flex-direction:column;gap:13px;margin-bottom:20px}.section h2{font-size:35px}.section-head p{font-size:15px}.filters{gap:6px}.filter{padding:7px 13px;font-size:13px}.projects{grid-template-columns:1fr;gap:15px}.project-art,.concept-art{height:235px}.project-body{padding:20px}.project-body h3{font-size:26px}.charity-grid,.contact-grid{grid-template-columns:1fr}.charity-callout{padding:23px}.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service{padding:16px;min-height:160px}.service h3{font-size:20px}.service p{font-size:14px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.name{padding:15px}.name h3{font-size:17px}.name p{font-size:13px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.contact-channels .en{font-size:12px}.foot{justify-content:center;text-align:center}}
+@media(max-width:370px){.topcta{display:none}.hero-visual{height:280px}.hero h1{font-size:37px}.services{grid-template-columns:1fr}.contact-channels a{flex-wrap:wrap}.project-art{height:205px}.metric strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-
-    <!-- Hero -->
-    <section class="hero">
-        <img src="logo_small.png" alt="Socialbalaant Logo" class="logo">
-        <h1>Socialbalaant</h1>
-        <p class="tagline">وكالة تسويق رقمي رائدة — نساعدك على الوصول لجمهورك وتحقيق نتائج استثنائية في دول الخليج</p>
-        <a href="#charity" class="established" style="display:inline-block;text-decoration:none;font-weight:700;margin-bottom:15px;position:relative;z-index:1">سابقة أعمالنا في القطاع الخيري ←</a><span class="established">منذ 2016</span>
-    </section>
-
-    <!-- About -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>من نحن</h2>
-                <div class="line"></div>
-                <p>خبرة تمتد لأكثر من 10 سنوات في التسويق الرقمي</p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>نحول أفكارك إلى نتائج حقيقية</h3>
-                    <p>Socialbalaant وكالة تسويق رقمي متخصصة، مقرنا في مصر ونعمل مع عملاء في جميع أنحاء دول الخليج العربي. نقدم حلول تسويق متكاملة تجمع بين الإبداع والبيانات.</p>
-                    <p>نؤمن بأن كل علامة تجارية تستحق أن تُرى، وكل حملة تستحق أن تُقاس. لذلك نعمل بكل تفاصيلنا لنضمن لك أفضل النتائج.</p>
-                </div>
-                <div class="stats">
-                    <div class="stat-box">
-                        <div class="number">+10</div>
-                        <div class="label">سنوات خبرة</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="number">10</div>
-                        <div class="label">قطاع نعمل فيه</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="number">+100</div>
-                        <div class="label">مشروع منجز</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="number">3+</div>
-                        <div class="label">دول الخليج</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>خدماتنا</h2>
-                <div class="line"></div>
-                <p>حلول تسويقية متكاملة لنمو أعمالك</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🎯</div>
-                    <h3>إدارة الحملات الإعلانية</h3>
-                    <p>حملات Google Ads, Meta Ads, TikTok, Snapchat بأداء عالي ونتائج قابلة للقياس</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">✍️</div>
-                    <h3>كتابة المحتوى</h3>
-                    <p>محتوى إبداعي يجذب جمهورك ويعزز هوية علامتك التجارية</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🎨</div>
-                    <h3>تصميم الجرافيك</h3>
-                    <p>تصاميم احترافية تخاطب جمهورك وتزيد من تفاعلك</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🎬</div>
-                    <h3>الفيديو والمونتاج</h3>
-                    <p>فيديوهات احترافية ومنتاج إبداعي يعكس جودة علامتك</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📊</div>
-                    <h3>Strategy تسويق رقمي</h3>
-                    <p>استراتيجيات مدروسة بناءً على البيانات لتحقيق أهدافك</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🔍</div>
-                    <h3>SEO وتحسين المواقع</h3>
-                    <p>تحسين ظهور موقعك في محركات البحث وزيادة الزيارات</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">⭐</div>
-                    <h3>التسويق عبر المؤثرين</h3>
-                    <p>اختيار أفضل المؤثرين لحملاتك وتحقيق أفضل النتائج</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🌐</div>
-                    <h3>إنشاء وإدارة المواقع</h3>
-                    <p>تصميم وتطوير مواقع احترافية مع إدارة وتحديث مستمرة</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📱</div>
-                    <h3>إدارة السوشيال ميديا</h3>
-                    <p>إدارة احترافية لحساباتك مع خطط محتوى مدروسة</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sectors -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>القطاعات التي نعمل بها</h2>
-                <div class="line"></div>
-                <p>نقدم حلول تسويق متخصصة لكل قطاع</p>
-            </div>
-            <div class="sectors-grid"><a class="sector-card" style="text-decoration:none;display:block" href="#charity"><div class="sector-icon" aria-hidden="true">🤝</div><h3>الجمعيات الخيرية</h3><p>التسويق الرقمي • حملات التبرعات</p></a>
-                <div class="sector-card">
-                    <div class="sector-icon">🚪</div>
-                    <h3>درابزين</h3>
-                    <p>زجاج • استانلس</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">👗</div>
-                    <h3>أزياء وملابس</h3>
-                    <p>ملابس محجبات • أزياء</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🚗</div>
-                    <h3>غسيل سيارات</h3>
-                    <p>خدمات متنقلة</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🏗️</div>
-                    <h3>مقاولات</h3>
-                    <p>عزل • دهان • بناء</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🧱</div>
-                    <h3>رخام وحجر</h3>
-                    <p>رخام • حوائط</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🏠</div>
-                    <h3>عزل فوم</h3>
-                    <p>عزل حراري • عزل مائي</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🌸</div>
-                    <h3>عطور</h3>
-                    <p>عطور فاخرة</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">💐</div>
-                    <h3>ورود وهدايا</h3>
-                    <p>ورود • هدايا</p>
-                </div>
-                <div class="sector-card">
-                    <div class="sector-icon">🍬</div>
-                    <h3>حلويات</h3>
-                    <p>حلويات</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="charity" aria-labelledby="charity-title" style="background:linear-gradient(135deg,var(--navy),var(--dark))"><div class="container"><div class="section-title"><h2 id="charity-title">سابقة أعمالنا في القطاع الخيري</h2><div class="line"></div><p style="color:#ccc">خبرة في التسويق الرقمي للجمعيات الخيرية بالمملكة العربية السعودية</p></div><div class="about-content" style="gap:30px;margin-bottom:30px"><div class="stat-box" style="border-color:var(--accent)"><div class="number" style="font-size:4rem">5</div><div class="label" style="font-size:1.2rem">جمعيات خيرية</div><p style="color:#ddd">خبرة عملية في السوق السعودي</p></div><div class="client-card"><h3>من إدارة الحملات إلى قياس التبرعات</h3><p style="color:#ddd">شملت أعمالنا إدارة حملات التبرعات الرقمية، وتحسين ظهور المواقع، وربط أدوات التحليل وقياس التحويلات لمتابعة أداء الحملات.</p><div class="client-services" style="margin-top:18px"><span>حملات التبرعات</span><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Snapchat Pixel</span><span>SEO</span></div></div></div><div class="services-grid"><div class="client-card"><h3>إدارة الحملات</h3><p>تخطيط حملات التبرعات واختيار القنوات الإعلانية ومتابعة الأداء وتحسين الميزانية.</p></div><div class="client-card"><h3>المحتوى والتصميم</h3><p>إعداد محتوى وتصاميم توضح أثر المشروعات الخيرية وتساعد على التواصل مع الداعمين.</p></div><div class="client-card"><h3>التحليل والتقارير</h3><p>قياس التحويلات وتحليل تكلفة التبرع وإعداد تقارير واضحة عن أداء الحملات.</p></div></div><div style="text-align:center;margin-top:35px"><a class="established" style="display:inline-block;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:30px;padding:10px 24px" href="#contact">ناقش أهداف جمعيتك معنا ←</a></div></div></section> <!-- Clients -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>عملاؤنا</h2>
-                <div class="line"></div>
-                <p>شركات نفخر بالتعامل معها</p>
-            </div>
-            <div class="clients-grid">
-                <div class="client-card">
-                    <h3>ابراج البريق</h3>
-                    <p class="client-sector">درابزين</p>
-                    <div class="client-services">
-                        <span>منشورات سوشيال</span>
-                        <span>170+ تصميم</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>بريق المعادن</h3>
-                    <p class="client-sector">درابزين</p>
-                    <div class="client-services">
-                        <span>هوية بصرية</span>
-                        <span>منشورات سوشيال</span>
-                        <span>إعلانات</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>العمران المعدني</h3>
-                    <p class="client-sector">درابزين ومعدات</p>
-                    <div class="client-services">
-                        <span>منشورات</span>
-                        <span>إعلانات</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>عزل الخير</h3>
-                    <p class="client-sector">عزل حراري</p>
-                    <div class="client-services">
-                        <span>إنشاء موقع</span>
-                        <span>إدارة إعلانات</span>
-                        <span>لوجو</span>
-                        <span>فيديو موشن</span>
-                        <span>منشورات سوشيال</span>
-                        <span>خطة تسويقية</span>
-                    </div>
-                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
-                </div>
-                <div class="client-card">
-                    <h3>Novel Perfumes</h3>
-                    <p class="client-sector">عطور</p>
-                    <div class="client-services">
-                        <span>سوشيال ميديا</span>
-                        <span>SEO</span>
-                        <span>صور الموقع</span>
-                        <span>تعديل لوجو</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>الوادي</h3>
-                    <p class="client-sector">رخام وحجر</p>
-                    <div class="client-services">
-                        <span>هوية بصرية</span>
-                        <span>أوراق رسمية</span>
-                        <span>كروت</span>
-                        <span>سوشيال ميديا</span>
-                        <span>منشورات</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>Sarah Modest Hijab</h3>
-                    <p class="client-sector">أزياء محجبات</p>
-                    <div class="client-services">
-                        <span>لوجو</span>
-                        <span>تصوير منتجات</span>
-                        <span>موقع إلكتروني</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>كود الديار</h3>
-                    <p class="client-sector">مقاولات</p>
-                    <div class="client-services">
-                        <span>شعار</span>
-                        <span>منشورات سوشيال</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>Velvet Vehicle</h3>
-                    <p class="client-sector">غسيل سيارات متنقل</p>
-                    <div class="client-services">
-                        <span>هوية بصرية</span>
-                        <span>فيديوهات</span>
-                        <span>خطة سنوية</span>
-                        <span>منشورات</span>
-                    </div>
-                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
-                </div>
-                <div class="client-card">
-                    <h3>عالم التطويرية</h3>
-                    <p class="client-sector">عزل ومقاولات</p>
-                    <div class="client-services">
-                        <span>لوجو</span>
-                        <span>بروفايل PDF</span>
-                        <span>فيديو</span>
-                        <span>ستكرز</span>
-                        <span>كروت</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>Moga Fashion</h3>
-                    <p class="client-sector">أزياء</p>
-                    <div class="client-services">
-                        <span>لوجو</span>
-                        <span>Brand Board</span>
-                        <span>ملفات طباعة</span>
-                    </div>
-                </div>
-                <div class="client-card">
-                    <h3>متجر فلاور</h3>
-                    <p class="client-sector">ورود وهدايا</p>
-                    <div class="client-services">
-                        <span>صور منتجات</span>
-                        <span>سوشيال ميديا</span>
-                    </div>
-                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
-                </div>
-                <div class="client-card">
-                    <h3>مشبيل</h3>
-                    <p class="client-sector">حلويات</p>
-                    <div class="client-services">
-                        <span>حملات تيك توك</span>
-                        <span>إدارة إعلانات</span>
-                        <span>اختيار مؤثرين</span>
-                    </div>
-                    <p style="color: var(--accent); font-size: 0.8rem; margin-top: 10px;">⭐ لا يزال يعمل معنا</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>تواصل معنا</h2>
-                <div class="line"></div>
-                <p>جاهزون لمساعدتك في تحقيق أهدافك</p>
-            </div>
-            <div class="contact-content" id="contact">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="icon">📞</div>
-                        <div class="info">
-                            <h4>الهاتف</h4>
-                            <p>01094475218</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="icon">✉️</div>
-                        <div class="info">
-                            <h4>البريد الإلكتروني</h4>
-                            <p>socialbalaant@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="icon">🌍</div>
-                        <div class="info">
-                            <h4>الموقع</h4>
-                            <p>مصر — نعمل في دول الخليج</p>
-                        </div>
-                    </div>
-                    <div class="channels">
-                        <a href="tel:01094475218" class="channel-btn phone">📱 اتصال مباشر</a>
-                        <a href="mailto:socialbalaant@gmail.com" class="channel-btn email">✉️ إرسال إيميل</a>
-                    </div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-item" style="background: rgba(60,72,108,0.3);">
-                        <div class="info" style="margin-right: 0;">
-                            <h4>🌟 نساعدك في:</h4>
-                            <p style="font-size: 1rem; margin-top: 10px; line-height: 2;">
-                                • إدارة حملات إعلانية<br>
-                                • تصميم هويات بصرية<br>
-                                • محتوى إبداعي<br>
-                                • فيديو ومونتاج<br>
-                                • استراتيجيات تسويق
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 <span class="brand">Socialbalaant</span> — جميع الحقوق محفوظة</p>
-    </footer>
-
-</body>
-</html>
+<a class="skip" href="#main-content">انتقل للمحتوى</a>
+<header><div class="wrap top">
+<a class="brand" href="#top" aria-label="Social Balaant الرئيسية"><img class="mark" src="logo_small.png" width="44" height="44" alt=""><span class="word">Social Balaant<small>DIGITAL MARKETING</small></span></a>
+<nav class="nav" id="nav" aria-label="التنقل الرئيسي"><a href="#work">الأعمال</a><a href="#charity">القطاع الخيري</a><a href="#services">الخدمات</a><a href="#contact">تواصل معنا</a></nav>
+<a href="#contact" class="topcta">ابدأ مشروعك ←</a>
+<button type="button" class="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+<main id="main-content">
+<section class="hero" id="top"><div class="wrap">
+<div class="hero-grid">
+<div><span class="eyebrow">تسويق رقمي · محتوى · أداء قابل للقياس</span>
+<h1>نُظهر قيمة علامتك.<br><em>ونعمل على نموّها.</em></h1>
+<p>خبرة في إدارة الحملات، تطوير حضور المتاجر، وصناعة محتوى يخدم أهداف الأعمال والجمعيات في السوق السعودي والخليجي.</p>
+<div class="actions"><a class="btn primary" href="#work">شاهد أعمالنا <span class="arrow" aria-hidden="true">↙</span></a><a class="btn secondary" href="#contact">ناقش مشروعك</a></div>
+<div class="hero-note"><span>استراتيجية واضحة</span><span>أعمال فعلية</span><span>تقارير وقياس</span></div></div>
+<div class="hero-visual" aria-label="نماذج مختارة من الأعمال">
+<div class="art charity"><img src="work/charity.webp" alt="نموذج بصري لحملة سقيا الحاج" width="620" height="880" fetchpriority="high"><span class="label">محتوى الحملات الخيرية</span></div>
+<div class="art"><img src="work/metal.webp" alt="تصميم منشور لبريق المعادن" width="880" height="750" fetchpriority="high"><span class="label">المحتوى والعلامة التجارية</span></div>
+<div class="art world"><img src="work/world.webp" alt="غلاف بروفايل عالم التطويرية" width="880" height="496" fetchpriority="high"><span class="label">البروفايلات التعريفية</span></div>
+<span class="hero-stamp">SELECTED WORK</span><small>CREATIVE · STRATEGY · PERFORMANCE</small>
+</div></div>
+<div class="metrics"><div class="metric"><strong>2016</strong><span>خبرة في التسويق الرقمي منذ</span></div><div class="metric"><strong>5</strong><span>جمعيات في مشروع مراجعة وتحسين الظهور</span></div><div class="metric"><strong>04</strong><span>منصات إعلانية رئيسية</span></div></div>
+</div></section>
+<section class="section" id="work"><div class="wrap">
+<div class="section-head"><div><span class="kicker">01 / SELECTED WORK</span><h2>الأعمال التي تتحدث عنّا</h2></div><p>نماذج من مشاريع فعلية في قطاعات متنوعة، مع شرح الخدمة ونطاق العمل دون أرقام غير موثقة أو بيانات خاصة بالعملاء.</p></div>
+<div class="filters" role="group" aria-label="تصفية الأعمال">
+<button class="filter" type="button" data-filter="all" aria-pressed="true">الكل</button><button class="filter" type="button" data-filter="charity" aria-pressed="false">الجمعيات</button><button class="filter" type="button" data-filter="commerce" aria-pressed="false">المتاجر والأداء</button><button class="filter" type="button" data-filter="creative" aria-pressed="false">التصميم والمحتوى</button><button class="filter" type="button" data-filter="contracting" aria-pressed="false">المقاولات والخدمات</button>
+</div>
+<p id="filter-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<div class="projects" id="projects">
+<article class="project" data-category="charity creative"><div class="project-art charity"><span class="art-tag">نماذج من المحتوى</span><img src="work/charity.webp" alt="تصميم من حملة سقيا الحاج" loading="lazy" width="620" height="880"><img src="work/charity-2.webp" alt="تصميم توعوي لحملة سقيا الحاج" loading="lazy" width="620" height="880"></div><div class="project-body"><div class="row"><span class="sector">القطاع غير الربحي · السعودية</span><span class="case-no">01 / 06</span></div><h3>تسويق العمل الخيري</h3><p>مشروعات وحملات تعرّف بالمبادرات الخيرية وتدعم الوصول إلى الداعمين، إلى جانب مراجعة الظهور الرقمي وقياس التحويلات.</p><div class="tags"><span>حملات التبرعات</span><span>محتوى بصري</span><span>SEO</span><span>GA4 و GTM</span></div><details><summary>نطاق العمل</summary><p>مشروع مراجعة وتحسين الظهور لخمس جمعيات، ومتابعة جاهزية صفحات المبادرات ومواقع التبرعات وأدوات القياس.</p><a class="site-link" href="#charity">تعرّف على خدمات القطاع الخيري ←</a></details></div></article>
+<article class="project" data-category="commerce"><div class="concept-art flower"><span class="art-tag">نطاق المشروع</span><span class="concept-label">متجر ورود وهدايا · السعودية</span><strong>Flower</strong><div class="concept-chips"><span>SALLA</span><span>SEO</span><span>GOOGLE ADS</span></div></div><div class="project-body"><div class="row"><span class="sector">التجارة الإلكترونية</span><span class="case-no">02 / 06</span></div><h3>متجر فلاور</h3><p>عمل على التسويق الرقمي لمتجر ورود وهدايا، وإدارة الحملات ومراجعة تجربة المتجر وتحسين ظهوره في البحث.</p><div class="tags"><span>سلة</span><span>تحسين الظهور</span><span>صور المنتجات</span><span>Google Ads</span></div><details><summary>نطاق العمل</summary><p>تحليل أداء الموقع والجوال، إعداد توصيات لتحسين الصفحات والسرعة، ومتابعة المحتوى والحملات.</p><a class="site-link" href="https://gifts-flower.com/" target="_blank" rel="noopener noreferrer">زيارة الموقع ←</a></details></div></article>
+<article class="project" data-category="contracting creative"><div class="project-art eazl"><span class="art-tag">منشورات فعلية</span><img src="work/eazl.webp" alt="نموذج منشور خدمة عزل المياه لعزل الخير" loading="lazy" width="880" height="702"><img src="work/eazl-2.webp" alt="نموذج منشور العزل الحراري" loading="lazy" width="880" height="693"></div><div class="project-body"><div class="row"><span class="sector">خدمات العزل · الرياض</span><span class="case-no">03 / 06</span></div><h3>عزل الخير</h3><p>حضور رقمي لخدمات العزل، يجمع بين المحتوى المرئي، الموقع الإلكتروني والتسويق للوصول إلى العملاء المحتملين.</p><div class="tags"><span>الموقع الإلكتروني</span><span>إدارة الحملات</span><span>المحتوى المرئي</span><span>خطة تسويقية</span></div><details><summary>نطاق العمل</summary><p>تصميم منشورات الخدمات، إعداد محتوى الموقع، وخطط تسويق تدعم طلبات التواصل.</p><a class="site-link" href="https://eazlalkhayr.com/" target="_blank" rel="noopener noreferrer">زيارة الموقع ←</a></details></div></article>
+<article class="project" data-category="contracting creative"><div class="project-art metal"><span class="art-tag">منشورات فعلية</span><img src="work/metal.webp" alt="تصميم لبريق المعادن يعرض درابزين السلالم" loading="lazy" width="880" height="750"><img src="work/metal-2.webp" alt="تصميم لبريق المعادن يعرض أعمال الزجاج" loading="lazy" width="880" height="750"></div><div class="project-body"><div class="row"><span class="sector">المقاولات والأعمال المعدنية</span><span class="case-no">04 / 06</span></div><h3>بريق المعادن</h3><p>تصميم محتوى بصري يبرز تنفيذ الأعمال المعدنية والزجاجية، وتطوير الحضور التسويقي للعلامة وخدماتها.</p><div class="tags"><span>هوية بصرية</span><span>منشورات</span><span>إعلانات</span></div><details><summary>نطاق العمل</summary><p>تحويل صور الأعمال إلى محتوى تسويقي متسق بصريًا، وإدارة الإعلانات والحسابات الاجتماعية.</p></details></div></article>
+<article class="project" data-category="contracting creative"><div class="project-art world"><span class="art-tag">بروفايل فعلي</span><img src="work/world.webp" alt="غلاف بروفايل شركة عالم التطويرية" loading="lazy" width="880" height="496"><img src="work/world-2.webp" alt="نموذج صفحة خدمات من البروفايل" loading="lazy" width="880" height="496"></div><div class="project-body"><div class="row"><span class="sector">المقاولات والعزل</span><span class="case-no">05 / 06</span></div><h3>عالم التطويرية</h3><p>مواد تعريفية للعلامة تجمع بين البروفايل المؤسسي وعرض الخدمات وتطبيقات الهوية البصرية.</p><div class="tags"><span>بروفايل شركة</span><span>هوية بصرية</span><span>مواد مطبوعة</span></div><details><summary>نطاق العمل</summary><p>تصميم بروفايل مؤسسي يتضمن التعريف بالشركة والخدمات والرؤية، بالإضافة إلى مواد مرئية ومطبوعة.</p></details></div></article>
+<article class="project" data-category="commerce"><div class="concept-art mishbil"><span class="art-tag">نطاق المشروع</span><span class="concept-label">قطاع الحلويات · السعودية</span><strong>Mishbil</strong><div class="concept-chips"><span>TIKTOK</span><span>META</span><span>SNAPCHAT</span></div></div><div class="project-body"><div class="row"><span class="sector">الأغذية والحلويات</span><span class="case-no">06 / 06</span></div><h3>مشبيل</h3><p>تسويق للحلويات عبر حملات رقمية ومحتوى مناسب للجمهور، مع اختيار المؤثرين ومتابعة أداء الإعلانات.</p><div class="tags"><span>الحملات الإعلانية</span><span>التسويق بالمؤثرين</span><span>تيك توك</span></div><details><summary>نطاق العمل</summary><p>إدارة القنوات الإعلانية، تخطيط النشاط الموسمي واختيار المؤثرين الملائمين للعلامة.</p></details></div></article>
+</div></div></section>
+<section class="section charity-section" id="charity"><div class="wrap">
+<div class="section-head"><div><span class="kicker">02 / NONPROFIT MARKETING</span><h2>شريك تسويقي للقطاع الخيري</h2></div><p>نهتم بإيصال أثر المبادرة للجمهور، وتحسين رحلة الداعم، وقياس أداء الحملات بمؤشرات واضحة.</p></div>
+<div class="charity-grid"><div class="charity-callout"><strong>05</strong><h3>جمعيات في مشروع مراجعة رقمية</h3><p>خبرة عملية في مراجعة مواقع الجمعيات وصفحات التبرعات وتحسين الأساس التسويقي، مع فهم احتياجات القطاع الخيري السعودي.</p><a class="btn primary" href="#contact">ناقش أهداف جمعيتك ←</a></div><div class="charity-list">
+<div class="charity-point"><b>01</b><div><h3>حملات التبرعات</h3><p>تخطيط الحملات، اختيار القنوات ومتابعة تكلفة التحويلات.</p></div></div>
+<div class="charity-point"><b>02</b><div><h3>المحتوى الذي يوضح الأثر</h3><p>أفكار للمحتوى، تصاميم وفيديوهات مناسبة للمبادرات.</p></div></div>
+<div class="charity-point"><b>03</b><div><h3>التحليل وتحسين الظهور</h3><p>مراجعة SEO، الصفحات، أدوات القياس والتقارير الدورية.</p></div></div>
+</div></div></div></section>
+<section class="section" id="services"><div class="wrap">
+<div class="section-head"><div><span class="kicker">03 / SERVICES</span><h2>خدمات مرتبطة بهدف عملك</h2></div><p>بدل تنفيذ مهام منفصلة، نربط المحتوى والإعلانات والتقنية بخطة واضحة ومؤشرات أداء قابلة للمتابعة.</p></div>
+<div class="services">
+<div class="service"><span class="num">01 / PERFORMANCE</span><h3>إدارة الحملات الإعلانية</h3><p>إعداد الحملات، اختيار الجمهور، تحسين الميزانية وقراءة بيانات التحويل.</p></div>
+<div class="service"><span class="num">02 / COMMERCE</span><h3>إدارة المتاجر الإلكترونية</h3><p>تطوير صفحات المنتجات، متابعة رحلة الشراء وإدارة المحتوى التسويقي.</p></div>
+<div class="service"><span class="num">03 / SEARCH</span><h3>SEO والتحليلات</h3><p>تحسين ظهور الموقع، ربط أدوات القياس ومراجعة الأداء الفني.</p></div>
+<div class="service"><span class="num">04 / CONTENT</span><h3>المحتوى والسوشيال ميديا</h3><p>تخطيط المحتوى، كتابة النصوص، النشر والتفاعل مع الجمهور.</p></div>
+<div class="service"><span class="num">05 / CREATIVE</span><h3>التصميم والفيديو</h3><p>الهويات البصرية، المنشورات، البروفايلات وتصميم المواد المرئية.</p></div>
+<div class="service"><span class="num">06 / STRATEGY</span><h3>الاستراتيجية والمواقع</h3><p>دراسة السوق، بناء خطة تنفيذ، تطوير حضور الموقع واختيار المؤثرين.</p></div>
+</div><div class="tools-band"><b>منصات وأدوات العمل</b><span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Snapchat Ads</span><span>GA4</span><span>GTM</span><span>Salla</span><span>Zid</span></div>
+</div></section>
+<section class="section more-clients" id="clients"><div class="wrap">
+<div class="section-head"><div><span class="kicker">04 / MORE PROJECTS</span><h2>من أعمالنا الأخرى</h2></div><p>تجارب عبر قطاعات متنوعة، من العلامات المحلية إلى المتاجر والخدمات المتخصصة.</p></div>
+<div class="names">
+<div class="name"><h3>أبراج البريق</h3><p>محتوى وتصميم منشورات</p></div><div class="name"><h3>العمران المعدني</h3><p>منشورات وإعلانات</p></div><div class="name"><h3>Novel Perfumes</h3><p>محتوى، SEO وصور الموقع</p></div><div class="name"><h3>الوادي</h3><p>هوية بصرية ومواد دعائية</p></div><div class="name"><h3>Sarah Modest Hijab</h3><p>هوية، تصوير منتجات وموقع</p></div><div class="name"><h3>كود الديار</h3><p>شعار ومحتوى اجتماعي</p></div><div class="name"><h3>المركبة المخملية</h3><p>خطة تسويق وهوية ومحتوى</p></div><div class="name"><h3>Moga Fashion</h3><p>شعار ولوحة الهوية البصرية</p></div><div class="name"><h3>عقار أونلاين</h3><p>محتوى وتسويق عقاري</p></div>
+</div></div></section>
+<section class="section" id="process"><div class="wrap"><div class="section-head"><div><span class="kicker">05 / HOW WE WORK</span><h2>من الهدف إلى التنفيذ</h2></div><p>منهجية عمل واضحة حتى تعرف أين تتجه جهود التسويق، وكيف نقيّمها.</p></div><div class="steps">
+<div class="step"><b>01</b><h3>نُحلل</h3><p>نفهم النشاط والجمهور والمنافسين والأهداف.</p></div><div class="step"><b>02</b><h3>نخطط</h3><p>نحدد القنوات والمحتوى ومؤشرات الأداء.</p></div><div class="step"><b>03</b><h3>ننفّذ</h3><p>ننتج المواد ونطلق الحملات ونتابع البيانات.</p></div><div class="step"><b>04</b><h3>نُحسّن</h3><p>نراجع التقارير ونطوّر الأداء بناءً على النتائج.</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><span class="kicker">ابدأ الخطوة التالية</span><h2>لنتحدث عن مشروعك.</h2><p>سواء كنت تدير متجرًا، شركة خدمات أو جمعية خيرية، حدّد هدفك وسنناقش معك خطة التسويق المناسبة.</p></div><div class="contact-channels">
+<a href="mailto:socialbalaant@gmail.com"><span>راسلنا بالبريد الإلكتروني</span><span class="en">socialbalaant@gmail.com ↗</span></a><a href="tel:+201094475218"><span>اتصال مباشر</span><span class="en">+20 109 447 5218</span></a><a href="#work"><span>العودة إلى معرض الأعمال</span><span aria-hidden="true">↑</span></a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Social Balaant · مصر، نعمل في دول الخليج</span><a href="#top">العودة للأعلى ↑</a></div></footer>
+<script>
+(()=>{const nav=document.getElementById('nav'),menu=document.querySelector('.menu-btn');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','فتح القائمة');menu.textContent='☰'}));const filters=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];filters.forEach(btn=>btn.addEventListener('click',()=>{const category=btn.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));let visible=0;projects.forEach(card=>{const show=category==='all'||card.dataset.category.split(' ').includes(category);card.hidden=!show;if(show)visible++});document.getElementById('filter-status').textContent='عدد المشاريع المعروضة: '+visible}));})();
+</script></body></html>
